@@ -1,0 +1,34 @@
+TRANSCRIÇÃO COMPLETA DO ÁUDIO DO VÍDEO
+Projeto: Caçador de Alvos - Trabalho Final de Desenvolvimento de Aplicações para Dispositivos Móveis
+Autor: Pedro Almeida Sales de Andrade
+
+(Leia este texto durante a gravação. Se mudar alguma fala, ajuste a transcrição para ficar idêntica ao áudio.)
+
+[1. APRESENTAÇÃO]
+Olá, professor. Meu nome é Pedro Almeida Sales de Andrade e vou apresentar o meu trabalho final de Android, um jogo chamado Caçador de Alvos. Ele foi feito em Java, com layouts XML no Android Studio, e usa SharedPreferences, AlertDialog, RecyclerView e um WebService em JSON com as operações POST e GET.
+
+[2. TELA INICIAL]
+Esta é a tela inicial. Ela mostra o nome do jogo, o recorde de pontuação do jogador, um campo para o apelido, o botão de nova partida e o botão de histórico de partidas. O recorde fica salvo no SharedPreferences, então continua aqui mesmo depois de fechar o aplicativo.
+
+[3. REGRAS E PARTIDA COMPLETA]
+Vou digitar meu apelido e iniciar uma nova partida. A partida dura trinta segundos. Alvos verdes aparecem em posições aleatórias e dão mais dez pontos quando eu toco neles. Bombas vermelhas tiram quinze pontos. A pontuação e o tempo são atualizados em tempo real no topo da tela. Quando toco em um objeto, ele mostra o valor ganho ou perdido e some com uma animação, que é o feedback visual. Conforme a pontuação aumenta, os alvos aparecem mais rápido e ficam menos tempo na tela, então a dificuldade cresce.
+(Jogar a partida até o fim.)
+O tempo acabou. Aparece um AlertDialog com a pontuação final e duas opções: jogar novamente ou voltar à tela inicial. Se a pontuação for maior que o recorde, aparece a mensagem de novo recorde e o SharedPreferences é atualizado. Vou voltar para a tela inicial e o recorde já está atualizado.
+
+[4. HISTÓRICO COM RECYCLERVIEW]
+Agora vou abrir o histórico de partidas. Essa tela usa um RecyclerView e é alimentada pela resposta do WebService, sem nenhum dado fixo no código. Aqui estão as dez partidas mais recentes, com jogador, data, duração e pontuação. Neste botão eu vejo o Top 10 por pontuação. As três maiores pontuações aparecem destacadas em ouro, prata e bronze. Se não houver registros ou a consulta falhar, o aplicativo mostra uma mensagem na tela, e o botão Atualizar tenta novamente.
+
+[5. INTEGRAÇÃO COM O WEBSERVICE]
+Agora vou mostrar a integração. Estou usando o WebService disponibilizado pelo professor, no endereço ferdinandizdoom.com barra trabalho_final barra api barra jogadas.php. Todas as chamadas HTTP aparecem no Logcat com a tag API.
+(Mostrar o Logcat filtrado por API e jogar uma partida.)
+Quando a partida termina, o app faz um POST. Aqui no Logcat vemos o JSON enviado, com jogador, grupo, data, pontuação, duração e a indicação de novo recorde. E aqui vemos o código HTTP e o JSON que o servidor devolveu.
+Ao abrir o histórico, o app faz um GET para a mesma URL, filtrando pelo meu grupo, cacador-alvos-pedro, com limite de cem registros. Aqui vemos a resposta em JSON, com o campo sucesso e a lista de jogadas. O app transforma esse JSON em objetos Jogada e mostra no RecyclerView.
+(Mostrar a página do WebService no navegador com a partida recém-cadastrada.)
+Aqui na página do WebService, filtrando pelo grupo, vemos a partida que acabei de registrar. Isso confirma que o envio realmente funcionou.
+
+[6. ASPECTOS DA IMPLEMENTAÇÃO]
+Sobre o código. A classe Prefs cuida do SharedPreferences, guardando o recorde e o apelido. A classe ApiClient faz as chamadas POST e GET com HttpURLConnection em uma thread separada, para não travar a tela, e devolve o resultado para a thread principal por meio de um callback. O JSON é montado e lido com a biblioteca org.json. A GameActivity controla o jogo com um Handler, usando um relógio de um segundo e um gerador de alvos. A HistoricoActivity usa o JogadaAdapter, que ordena a lista, calcula as três maiores pontuações e aplica as cores de destaque.
+O jogo funciona sem conexão: se o POST falhar, o aplicativo avisa que o recorde foi salvo apenas no aparelho, e o recorde local continua preservado.
+
+[7. ENCERRAMENTO]
+O código-fonte está em um repositório Git, junto com o README que explica as regras, as funcionalidades e a integração com o WebService. Obrigado pela atenção.

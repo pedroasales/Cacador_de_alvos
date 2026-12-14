@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.CacadorDeAlvos" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#6C63FF</item>
+        <item name="colorPrimaryDark">#1B1B2F</item>
+        <item name="colorAccent">#6C63FF</item>
+    </style>
+</resources>
